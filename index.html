@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --text: #1a1a18;
+      --muted: #6b6b65;
+      --accent: #2d5a3d;
+      --accent-light: #e8f0ea;
+      --border: #e0ddd6;
+      --tag-bg: #eeece8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(245,244,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem; color: var(--text); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 8rem 3rem 4rem;
+      max-width: 860px; margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.2rem; opacity: 0;
+      animation: fadeUp 0.7s 0.1s ease forwards;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.1; font-weight: 400;
+      opacity: 0; animation: fadeUp 0.7s 0.25s ease forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      margin-top: 2rem; max-width: 520px; font-size: 1rem; color: var(--muted);
+      opacity: 0; animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.55s ease forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.6rem; border-radius: 4px; font-size: 0.85rem;
+      font-family: 'Noto Sans JP', sans-serif; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
+    .btn-primary:hover { background: #1e3d2a; border-color: #1e3d2a; }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 5rem 3rem; max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 2.5rem;
+    }
+    hr.divider { border: none; border-top: 1px solid var(--border); max-width: 960px; margin: 0 auto; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .skill-tag {
+      background: var(--tag-bg); color: var(--text); font-size: 0.78rem;
+      padding: 0.3rem 0.8rem; border-radius: 3px; font-family: 'JetBrains Mono', monospace;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem; }
+    .stat-number { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .project-thumb {
+      width: 100%; height: 160px; background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; border-bottom: 1px solid var(--border);
+    }
+    .project-body { padding: 1.4rem; }
+    .project-type {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .project-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { background: var(--tag-bg); font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 3px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .project-links { display: flex; gap: 0.8rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .project-link { font-size: 0.78rem; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* RESEARCH */
+    .research-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .research-item {
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem; transition: border-color 0.2s;
+    }
+    .research-item:hover { border-color: var(--accent); }
+    .research-icon {
+      width: 44px; height: 44px; border-radius: 6px; background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .research-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem;
+    }
+    .research-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; }
+    .research-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-box { background: var(--accent); border-radius: 12px; padding: 3.5rem; text-align: center; color: #fff; }
+    .contact-box h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 0.8rem; }
+    .contact-box p { opacity: 0.8; margin-bottom: 2rem; font-size: 0.95rem; }
+    .btn-white { background: #fff; color: var(--accent); border: 1.5px solid #fff; font-weight: 500; }
+    .btn-white:hover { background: rgba(255,255,255,0.9); }
+    .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { border-color: #fff; }
+
+    footer { text-align: center; padding: 2rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">// Game Developer &amp; CS Student</p>
+  <h1>Hi, I'm<br><em>Your Name</em></h1>
+  <p class="hero-desc">
+    Unity を使ったゲーム開発と、情報科学の学習・研究に取り組んでいます。
+    没入感のある体験を作ることが好きです。
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">作品を見る</a>
+    <a href="#contact" class="btn btn-outline">連絡する</a>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">01 — About</p>
+  <h2 class="section-title reveal">自己紹介</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>情報系の大学に通っており、ゲーム開発・プログラミング・セキュリティに興味を持っています。</p>
+      <p>Unity を使ったゲーム開発をメインに、C# での競技プログラミングにも取り組んでいます。</p>
+      <div class="skills-list">
+        <span class="skill-tag">Unity (HDRP)</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">Cybersecurity</span>
+      </div>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Unity プロジェクト</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2yr</div>
+        <div class="stat-label">開発経験</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">C#</div>
+        <div class="stat-label">メイン言語</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">HDRP</div>
+        <div class="stat-label">Unity パイプライン</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">02 — Projects</p>
+  <h2 class="section-title reveal">ゲーム開発 作品</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-thumb">👻</div>
+      <div class="project-body">
+        <p class="project-type">Unity · HDRP</p>
+        <h3 class="project-title">Horror Village Game</h3>
+        <p class="project-desc">
+          FpsHorrorKit を使用した一人称ホラーゲーム。敵AI・プレイヤー体力・ダイアログ・
+          シーン遷移など多数のシステムを実装。
+        </p>
+        <div class="project-tags">
+          <span class="tag">Unity 6.3 LTS</span>
+          <span class="tag">HDRP</span>
+          <span class="tag">C#</span>
+          <span class="tag">NavMesh AI</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/your-repo" class="project-link" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#f0eee8;">🎮</div>
+      <div class="project-body">
+        <p class="project-type">Unity · 3D</p>
+        <h3 class="project-title">Project Name</h3>
+        <p class="project-desc">
+          ここにプロジェクトの説明を記入してください。どんな技術を使い、
+          どんな課題を解決したかを書くと伝わりやすいです。
+        </p>
+        <div class="project-tags">
+          <span class="tag">Unity</span>
+          <span class="tag">C#</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="border-style:dashed; display:flex; align-items:center; justify-content:center; min-height:280px;">
+      <div style="text-align:center; color:var(--muted); padding:2rem;">
+        <div style="font-size:2rem; margin-bottom:0.8rem;">＋</div>
+        <p style="font-size:0.85rem;">次のプロジェクトをここに追加</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- RESEARCH -->
+<section id="research">
+  <p class="section-label reveal">03 — Research / Learning</p>
+  <h2 class="section-title reveal">学習・研究内容</h2>
+  <div class="research-list">
+
+    <div class="research-item reveal">
+      <div class="research-icon">🔐</div>
+      <div>
+        <p class="research-label">Cybersecurity</p>
+        <h3 class="research-title">サイバーセキュリティ</h3>
+        <p class="research-desc">
+          ランサムウェアの動向・脅威ランドスケープの分析、サイバー空間と物理空間の融合に関する学習。
+          実践的なセキュリティ講義を通じた知識習得。
+        </p>
+      </div>
+    </div>
+
+    <div class="research-item reveal">
+      <div class="research-icon">🧩</div>
+      <div>
+        <p class="research-label">Competitive Programming</p>
+        <h3 class="research-title">競技プログラミング (C#)</h3>
+        <p class="research-desc">
+          グリッドシミュレーション・スライディングウィンドウ・BFS 最短経路などの
+          アルゴリズム問題に取り組み、C# での実装力を強化。
+        </p>
+      </div>
+    </div>
+
+    <div class="research-item reveal">
+      <div class="research-icon">🎓</div>
+      <div>
+        <p class="research-label">University</p>
+        <h3 class="research-title">大学での学習</h3>
+        <p class="research-desc">
+          情報科学系の講義を通じたプログラミング・ネットワーク・データ構造の習得。
+          ここに具体的な研究テーマや授業を追加できます。
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <h2>一緒に何か作りませんか？</h2>
+    <p>お気軽にお声がけください。ゲーム開発・共同研究・その他なんでも。</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="mailto:your@email.com" class="btn btn-white">✉ メールを送る</a>
+      <a href="https://github.com/yourusername" target="_blank" class="btn btn-ghost">GitHub を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Your Name · Built with GitHub Pages</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
